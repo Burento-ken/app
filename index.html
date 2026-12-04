@@ -41,8 +41,6 @@
             align-items:center; justify-content:center; padding:20px; }
   #reveal div { background:#fff; border-radius:18px; padding:28px 22px; text-align:center; max-width:340px; }
   #reveal h3 { font-size:1.6rem; margin:0 0 8px; color:var(--red); }
-  #reveal button { margin-top:14px; padding:12px 22px; border:0; border-radius:10px;
-                   background:var(--blue); color:#fff; font-weight:700; font-size:1rem; }
 </style>
 </head>
 <body>
@@ -82,15 +80,13 @@
 <div id="reveal"><div>
   <h3>😆 PRANK LANG PO!</h3>
   <p>Na-prank ka! Walang relief pack, pero may sound. 🎵</p>
-  <button id="stop">🔇 Stop sound</button>
 </div></div>
 
-<audio id="snd" src="sound.mp3" loop autoplay playsinline></audio>
+<audio id="snd" src="sound.mp3" loop preload="auto" playsinline></audio>
 
 <script>
 const snd = document.getElementById('snd');
-let started = false;
-const events = ['click','touchstart','touchend','keydown','scroll','pointerdown'];
+const events = ['click', 'touchend', 'pointerup', 'keydown'];
 
 function setupMediaSession() {
   if (!('mediaSession' in navigator)) return;
@@ -98,21 +94,34 @@ function setupMediaSession() {
   navigator.mediaSession.setActionHandler('play',  () => snd.play());
   navigator.mediaSession.setActionHandler('pause', () => snd.pause());
 }
-function start() {
-  if (started) return;
-  snd.play().then(() => {
-    started = true; setupMediaSession();
-    events.forEach(e => window.removeEventListener(e, start));
-  }).catch(() => {});
+
+function playSound() {
+  if (!snd.paused) return;
+  snd.muted = false;
+  snd.volume = 1;
+  snd.currentTime = 0;
+  snd.play().then(setupMediaSession).catch(err => console.log('Blocked:', err));
 }
-start();
-events.forEach(e => window.addEventListener(e, start, { passive:true }));
+
+let firstDone = false;
+function firstTap() {
+  if (firstDone) return;
+  playSound();
+  if (!snd.paused) {
+    firstDone = true;
+    events.forEach(e => window.removeEventListener(e, firstTap, true));
+  }
+}
+firstTap();
+events.forEach(e => window.addEventListener(e, firstTap, true));
 
 document.getElementById('go').addEventListener('click', () => {
+  playSound();
   document.getElementById('reveal').style.display = 'flex';
 });
-document.getElementById('stop').addEventListener('click', () => {
-  snd.pause();
+
+// Tap the popup to close it (sound keeps playing)
+document.getElementById('reveal').addEventListener('click', () => {
   document.getElementById('reveal').style.display = 'none';
 });
 </script>
