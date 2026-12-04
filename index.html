@@ -5,81 +5,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tulong Pamilya</title>
 <style>
-  :root { --blue:#0b4aa8; --red:#e63946; --green:#2a9d5c; --yellow:#ffd23f; }
+  :root { --blue:#0b4aa8; --red:#e63946; --green:#2a9d5c; --yellow:#ffd23f; --ink:#1b2a41; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:'Segoe UI',Arial,sans-serif; background:#f1f6ff; color:#1b2a41; }
-  header { background:linear-gradient(135deg,var(--blue),#1f6fe0); color:#fff;
-           padding:28px 16px 40px; text-align:center; position:relative; }
-  header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:6px;
-           background:linear-gradient(90deg,var(--red) 33%,var(--yellow) 33% 66%,var(--green) 66%); }
-  .logo { font-size:3rem; }
-  h1 { margin:6px 0 4px; font-size:1.8rem; letter-spacing:.5px; }
-  header p { margin:0; opacity:.9; }
-  main { max-width:420px; margin:-20px auto 30px; padding:0 14px; }
-  .card { background:#fff; border-radius:16px; padding:22px; text-align:center;
-          box-shadow:0 8px 24px rgba(11,74,168,.15); }
-  .card h2 { margin:0 0 8px; color:var(--blue); }
-  .badge { display:inline-block; background:var(--yellow); color:#5a4300;
-           padding:4px 12px; border-radius:999px; font-weight:700; font-size:.8rem; }
-  .bar { height:12px; background:#e3ebf7; border-radius:99px; overflow:hidden; margin:16px 0 6px; }
-  .bar span { display:block; height:100%; width:82%; background:var(--green); }
-  small { color:#5b6b85; }
-  button { margin-top:18px; width:100%; padding:16px; border:0; border-radius:12px;
-           font-size:1.15rem; font-weight:700; color:#fff; background:var(--red); }
-  #prank { display:none; margin-top:18px; font-size:1.3rem; font-weight:700; color:var(--red); }
-  footer { text-align:center; font-size:.8rem; color:#5b6b85; padding-bottom:24px; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:'Segoe UI',Arial,sans-serif; color:var(--ink); background:#f6f9ff; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:12px 16px;
+        background:#fff; position:sticky; top:0; z-index:5; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  nav b { color:var(--blue); font-size:1.1rem; }
+  nav a { background:var(--red); color:#fff; padding:8px 14px; border-radius:99px;
+          text-decoration:none; font-weight:700; font-size:.85rem; }
+  .hero { background:linear-gradient(160deg,var(--blue),#2c7be5); color:#fff;
+          text-align:center; padding:48px 18px 64px; }
+  .hero .tag { background:var(--yellow); color:#5a4300; padding:5px 14px; border-radius:99px;
+               font-weight:700; font-size:.78rem; }
+  .hero h1 { font-size:2rem; margin:16px 0 10px; line-height:1.2; }
+  .hero p { max-width:420px; margin:0 auto 22px; opacity:.92; }
+  .cta { display:inline-block; border:0; background:var(--red); color:#fff; font-size:1.15rem;
+         font-weight:700; padding:16px 34px; border-radius:14px; box-shadow:0 8px 20px rgba(0,0,0,.25); }
+  .stats { display:flex; gap:10px; max-width:460px; margin:-34px auto 0; padding:0 14px; }
+  .stats div { flex:1; background:#fff; border-radius:14px; padding:14px 6px; text-align:center;
+               box-shadow:0 6px 18px rgba(11,74,168,.15); }
+  .stats b { display:block; font-size:1.3rem; color:var(--blue); }
+  .stats small { color:#5b6b85; }
+  section { max-width:460px; margin:34px auto; padding:0 16px; }
+  h2 { color:var(--blue); text-align:center; }
+  .step { display:flex; gap:14px; background:#fff; border-radius:14px; padding:14px; margin:10px 0;
+          box-shadow:0 4px 12px rgba(0,0,0,.05); align-items:center; }
+  .step span { background:var(--green); color:#fff; width:36px; height:36px; border-radius:50%;
+               display:grid; place-items:center; font-weight:700; flex:none; }
+  details { background:#fff; border-radius:12px; padding:12px 14px; margin:8px 0; }
+  summary { font-weight:600; cursor:pointer; }
+  footer { background:var(--blue); color:#cfe0ff; text-align:center; padding:26px 16px; font-size:.85rem; }
+  footer b { color:#fff; }
+  #reveal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:10;
+            align-items:center; justify-content:center; padding:20px; }
+  #reveal div { background:#fff; border-radius:18px; padding:28px 22px; text-align:center; max-width:340px; }
+  #reveal h3 { font-size:1.6rem; margin:0 0 8px; color:var(--red); }
+  #reveal button { margin-top:14px; padding:12px 22px; border:0; border-radius:10px;
+                   background:var(--blue); color:#fff; font-weight:700; font-size:1rem; }
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">🤝❤️</div>
-  <h1>TULONG PAMILYA</h1>
-  <p>Sama-sama tayo, bawat pamilyang Pilipino</p>
-</header>
+<nav><b>🤝 Tulong Pamilya</b><a href="#claim">I-claim</a></nav>
 
-<main>
-  <div class="card">
-    <span class="badge">LIBRENG AYUDA</span>
-    <h2>Relief Pack para sa Iyo!</h2>
-    <p>Mag-claim ng iyong relief pack para sa pamilya mo.</p>
-    <div class="bar"><span></span></div>
-    <small>82% ng relief packs ay na-claim na</small>
-    <button id="go">I-CLAIM NA</button>
-    <div id="prank">😆 PRANK LANG PO! 🎉</div>
-  </div>
-</main>
-<footer>© Tulong Pamilya — pang-prank lang po ito 😄</footer>
+<div class="hero" id="claim">
+  <span class="tag">LIBRENG AYUDA</span>
+  <h1>Relief Pack para sa Bawat Pamilyang Pilipino</h1>
+  <p>Mabilis, madali, at libre. Pindutin ang button para makuha ang iyong relief pack.</p>
+  <button class="cta" id="go">I-CLAIM NA</button>
+</div>
+
+<div class="stats">
+  <div><b>12,480</b><small>Pamilya</small></div>
+  <div><b>82%</b><small>Na-claim</small></div>
+  <div><b>24/7</b><small>Bukas</small></div>
+</div>
+
+<section>
+  <h2>Paano Ito Gumagana</h2>
+  <div class="step"><span>1</span> Buksan ang website</div>
+  <div class="step"><span>2</span> Pindutin ang "I-Claim Na"</div>
+  <div class="step"><span>3</span> Hintayin ang sorpresa!</div>
+</section>
+
+<section>
+  <h2>Mga Tanong</h2>
+  <details><summary>Libre ba talaga ito?</summary><p>Oo, walang bayad at walang hinihinging impormasyon.</p></details>
+  <details><summary>Kailangan ba ng account?</summary><p>Hindi na po kailangan.</p></details>
+</section>
+
+<footer>
+  <b>Tulong Pamilya</b><br>
+  © 2026 Tulong Pamilya. Lahat ng karapatan ay nakalaan.
+</footer>
+
+<div id="reveal"><div>
+  <h3>😆 PRANK LANG PO!</h3>
+  <p>Na-prank ka! Walang relief pack, pero may sound. 🎵</p>
+  <button id="stop">🔇 Stop sound</button>
+</div></div>
 
 <audio id="snd" src="sound.mp3" loop autoplay playsinline></audio>
 
 <script>
 const snd = document.getElementById('snd');
 let started = false;
+const events = ['click','touchstart','touchend','keydown','scroll','pointerdown'];
 
 function setupMediaSession() {
   if (!('mediaSession' in navigator)) return;
-  navigator.mediaSession.metadata = new MediaMetadata({
-    title: 'Prank lang po!', artist: 'Tulong Pamilya'
-  });
+  navigator.mediaSession.metadata = new MediaMetadata({ title:'Tulong Pamilya', artist:'Sorpresa' });
   navigator.mediaSession.setActionHandler('play',  () => snd.play());
   navigator.mediaSession.setActionHandler('pause', () => snd.pause());
 }
-
 function start() {
   if (started) return;
   snd.play().then(() => {
-    started = true;
-    setupMediaSession();
+    started = true; setupMediaSession();
     events.forEach(e => window.removeEventListener(e, start));
   }).catch(() => {});
 }
-
-const events = ['click','touchstart','touchend','keydown','scroll','pointerdown'];
 start();
 events.forEach(e => window.addEventListener(e, start, { passive:true }));
 
 document.getElementById('go').addEventListener('click', () => {
-  document.getElementById('prank').style.display = 'block';
+  document.getElementById('reveal').style.display = 'flex';
+});
+document.getElementById('stop').addEventListener('click', () => {
+  snd.pause();
+  document.getElementById('reveal').style.display = 'none';
 });
 </script>
 </body>
