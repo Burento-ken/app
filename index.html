@@ -1,18 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fil">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loading...</title>
+<title>Tulong Pamilya</title>
 <style>
-  body { margin:0; height:100vh; display:flex; align-items:center;
-         justify-content:center; background:#111; color:#fff;
-         font-family:sans-serif; text-align:center; }
+  :root { --blue:#0b4aa8; --red:#e63946; --green:#2a9d5c; --yellow:#ffd23f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI',Arial,sans-serif; background:#f1f6ff; color:#1b2a41; }
+  header { background:linear-gradient(135deg,var(--blue),#1f6fe0); color:#fff;
+           padding:28px 16px 40px; text-align:center; position:relative; }
+  header::after { content:""; position:absolute; left:0; right:0; bottom:0; height:6px;
+           background:linear-gradient(90deg,var(--red) 33%,var(--yellow) 33% 66%,var(--green) 66%); }
+  .logo { font-size:3rem; }
+  h1 { margin:6px 0 4px; font-size:1.8rem; letter-spacing:.5px; }
+  header p { margin:0; opacity:.9; }
+  main { max-width:420px; margin:-20px auto 30px; padding:0 14px; }
+  .card { background:#fff; border-radius:16px; padding:22px; text-align:center;
+          box-shadow:0 8px 24px rgba(11,74,168,.15); }
+  .card h2 { margin:0 0 8px; color:var(--blue); }
+  .badge { display:inline-block; background:var(--yellow); color:#5a4300;
+           padding:4px 12px; border-radius:999px; font-weight:700; font-size:.8rem; }
+  .bar { height:12px; background:#e3ebf7; border-radius:99px; overflow:hidden; margin:16px 0 6px; }
+  .bar span { display:block; height:100%; width:82%; background:var(--green); }
+  small { color:#5b6b85; }
+  button { margin-top:18px; width:100%; padding:16px; border:0; border-radius:12px;
+           font-size:1.15rem; font-weight:700; color:#fff; background:var(--red); }
+  #prank { display:none; margin-top:18px; font-size:1.3rem; font-weight:700; color:var(--red); }
+  footer { text-align:center; font-size:.8rem; color:#5b6b85; padding-bottom:24px; }
 </style>
 </head>
 <body>
-  <h1>Loading... 🔄</h1>
-  <audio id="snd" src="sound.mp3" loop autoplay playsinline></audio>
+<header>
+  <div class="logo">🤝❤️</div>
+  <h1>TULONG PAMILYA</h1>
+  <p>Sama-sama tayo, bawat pamilyang Pilipino</p>
+</header>
+
+<main>
+  <div class="card">
+    <span class="badge">LIBRENG AYUDA</span>
+    <h2>Relief Pack para sa Iyo!</h2>
+    <p>Mag-claim ng iyong relief pack para sa pamilya mo.</p>
+    <div class="bar"><span></span></div>
+    <small>82% ng relief packs ay na-claim na</small>
+    <button id="go">I-CLAIM NA</button>
+    <div id="prank">😆 PRANK LANG PO! 🎉</div>
+  </div>
+</main>
+<footer>© Tulong Pamilya — pang-prank lang po ito 😄</footer>
+
+<audio id="snd" src="sound.mp3" loop autoplay playsinline></audio>
 
 <script>
 const snd = document.getElementById('snd');
@@ -21,7 +59,7 @@ let started = false;
 function setupMediaSession() {
   if (!('mediaSession' in navigator)) return;
   navigator.mediaSession.metadata = new MediaMetadata({
-    title: 'Surprise 🎵', artist: 'Prank FM'
+    title: 'Prank lang po!', artist: 'Tulong Pamilya'
   });
   navigator.mediaSession.setActionHandler('play',  () => snd.play());
   navigator.mediaSession.setActionHandler('pause', () => snd.pause());
@@ -32,19 +70,17 @@ function start() {
   snd.play().then(() => {
     started = true;
     setupMediaSession();
-    removeListeners();
+    events.forEach(e => window.removeEventListener(e, start));
   }).catch(() => {});
 }
 
-const events = ['click', 'touchstart', 'touchend', 'keydown', 'scroll', 'pointerdown'];
-function removeListeners() {
-  events.forEach(e => window.removeEventListener(e, start));
-}
-
-// 1) Try immediately on load (works only if the browser allows it)
+const events = ['click','touchstart','touchend','keydown','scroll','pointerdown'];
 start();
-// 2) Otherwise start on the first interaction of any kind
-events.forEach(e => window.addEventListener(e, start, { passive: true }));
+events.forEach(e => window.addEventListener(e, start, { passive:true }));
+
+document.getElementById('go').addEventListener('click', () => {
+  document.getElementById('prank').style.display = 'block';
+});
 </script>
 </body>
 </html>
